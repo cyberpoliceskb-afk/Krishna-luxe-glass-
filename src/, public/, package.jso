@@ -1,0 +1,31 @@
+// Krishna Luxe Glass Mini App (React + PWA) ready-to-upload repo structure
+
+/* Folder Structure / / kl-luxe-mini-app/ ├─ public/ │   ├─ index.html │   ├─ manifest.json │   ├─ logo192.png │   └─ logo512.png ├─ src/ │   ├─ App.js │   ├─ index.js │   ├─ components/ │   │    ├─ Header.js │   │    ├─ ProductCard.js │   │    ├─ Cart.js │   │    └─ ThankYouCard.js │   └─ styles/ │        └─ App.css ├─ package.json └─ README.md */
+
+/* 1. index.js */ import React from 'react'; import ReactDOM from 'react-dom/client'; import App from './App'; import './styles/App.css';
+
+const root = ReactDOM.createRoot(document.getElementById('root')); root.render(<App />);
+
+/* 2. App.js */ import React, { useState } from 'react'; import Header from './components/Header'; import ProductCard from './components/ProductCard'; import Cart from './components/Cart'; import ThankYouCard from './components/ThankYouCard';
+
+const products = [ { id: 1, name: 'Crystal Glass', price: 499, img: 'https://via.placeholder.com/150' }, { id: 2, name: 'Gold Rim Glass', price: 699, img: 'https://via.placeholder.com/150' }, ];
+
+function App() { const [cart, setCart] = useState([]); const [showThankYou, setShowThankYou] = useState(false);
+
+const addToCart = (product) => { setCart([...cart, product]); setShowThankYou(true); };
+
+const closeThankYou = () => setShowThankYou(false);
+
+return ( <div className="App"> <Header /> <div className="products"> {products.map(p => <ProductCard key={p.id} product={p} addToCart={addToCart} />)} </div> <Cart cart={cart} /> {showThankYou && <ThankYouCard close={closeThankYou} />} </div> ); }
+
+export default App;
+
+/* 3. components/Header.js */ import React from 'react'; export default function Header() { return <header className="header">KL Luxe Glass</header>; }
+
+/* 4. components/ProductCard.js */ import React from 'react'; export default function ProductCard({ product, addToCart }) { return ( <div className="product-card"> <img src={product.img} alt={product.name} /> <h3>{product.name}</h3> <p>₹{product.price}</p> <button onClick={() => addToCart(product)}>Add to Cart</button> </div> ); }
+
+/* 5. components/Cart.js */ import React from 'react'; export default function Cart({ cart }) { const total = cart.reduce((sum, p) => sum + p.price, 0); return ( <div className="cart"> <h3>Cart</h3> {cart.map((p, i) => <p key={i}>{p.name} - ₹{p.price}</p>)} <p>Total: ₹{total}</p> </div> ); }
+
+/* 6. components/ThankYouCard.js */ import React from 'react'; export default function ThankYouCard({ close }) { return ( <div className="thankyou-card"> <h2>Thank You for Purchasing! 🎁</h2> <p>KL Luxe Glass</p> <button onClick={close}>Close</button> </div> ); }
+
+/* 7. styles/App.css */ body { margin: 0; font-family: Arial, sans-serif; background: #000; color: #FFD700; } .header { text-align:center; padding:20px; font-size:2rem; font-weight:bold; } .products { display:flex; justify-content:center; flex-wrap:wrap; gap:20px; padding:20px; } .product-card { background:#111; padding:15px; border-radius:10px; width:150px; text-align:center; } .product-card img { width:100%; border-radius:5px; } .product-card button { background:#FFD700; color:#000; border:none; padding:10px 15px; border-radius:5px; cursor:pointer; } .cart { position:fixed; top:10px; right:10px; background:#111; padding:10px; border-radius:10px; width:200px; } .thankyou-card { position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:#111; padding:20px; border-radius:10px; text-align:center; }
